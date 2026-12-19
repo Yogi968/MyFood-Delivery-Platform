@@ -17,13 +17,16 @@ public class MenuItemService {
 
     private final MenuItemRepository menuItemRepository;
     private final RestaurantRepository restaurantRepository;
+    private final RestaurantService restaurantService;
 
     public MenuItemService(
             MenuItemRepository menuItemRepository,
-            RestaurantRepository restaurantRepository) {
+            RestaurantRepository restaurantRepository,
+            RestaurantService restaurantService) {
 
         this.menuItemRepository = menuItemRepository;
         this.restaurantRepository = restaurantRepository;
+        this.restaurantService = restaurantService;
     }
 
     /**
@@ -67,6 +70,74 @@ public class MenuItemService {
                 .orElseThrow(() ->
                         new RuntimeException(
                                 "Restaurant not found with id: " + restaurantId));
+    }
+
+    /**
+     * Creates a menu item for the restaurant assigned to the authenticated owner.
+     *
+     * The restaurant is retrieved from the owner's database relationship.
+     * No restaurant ID is accepted from the client.
+     *
+     * @param ownerEmail authenticated owner's email address
+     * @param request menu item creation details
+     * @return newly created menu item response
+     */
+    public MenuItemResponse createMenuItemForOwner(
+            String ownerEmail,
+            MenuItemRequest request) {
+
+        // Step 1: Retrieve and validate the owner's assigned restaurant.
+        Restaurant restaurant =
+                restaurantService.getOwnerRestaurant(ownerEmail);
+
+        // Step 2: Reuse the existing menu item creation logic.
+        return createMenuItem(restaurant.getId(), request);
+    }
+
+    /**
+     * Retrieves all menu items belonging to the authenticated owner's restaurant,
+     * including items that are currently unavailable.
+     *
+     * @param ownerEmail authenticated owner's email address
+     * @return list of all menu items belonging to the owner's restaurant
+     */
+    public List<MenuItemResponse> getOwnerMenuItems(String ownerEmail) {
+
+        // Step 1: Retrieve the restaurant assigned to the authenticated owner.
+        Restaurant restaurant =
+                restaurantService.getOwnerRestaurant(ownerEmail);
+
+        // Step 2: Retrieve all menu items, including unavailable items.
+        return menuItemRepository
+                .findByRestaurantId(restaurant.getId())
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**
+     * Updates a menu item belonging to the authenticated owner's restaurant.
+     *
+     * @param ownerEmail authenticated owner's email address
+     * @param menuItemId ID of the menu item to update
+     * @param request updated menu item details
+     * @return updated menu item response
+     */
+    public MenuItemResponse updateMenuItemForOwner(
+            String ownerEmail,
+            Long menuItemId,
+            MenuItemUpdateRequest request) {
+
+        // Retrieve the restaurant assigned to the authenticated owner.
+        Restaurant restaurant =
+                restaurantService.getOwnerRestaurant(ownerEmail);
+
+        // Reuse the existing update method with the verified restaurant ID.
+        return updateMenuItem(
+                restaurant.getId(),
+                menuItemId,
+                request
+        );
     }
 
     /**
@@ -179,5 +250,29 @@ public class MenuItemService {
         menuItem.setAvailable(false);
 
         menuItemRepository.save(menuItem);
+    }
+
+    /**
+     * Deactivates a menu item belonging to the authenticated owner's restaurant.
+     *
+     * The menu item remains in the database but becomes unavailable
+     * for customers to order.
+     *
+     * @param ownerEmail authenticated owner's email address
+     * @param menuItemId ID of the menu item to deactivate
+     */
+    public void deactivateMenuItemForOwner(
+            String ownerEmail,
+            Long menuItemId) {
+
+        // Step 1: Retrieve and validate the owner's assigned restaurant.
+        Restaurant restaurant =
+                restaurantService.getOwnerRestaurant(ownerEmail);
+
+        // Step 2: Reuse the existing deactivation logic.
+        deactivateMenuItem(
+                restaurant.getId(),
+                menuItemId
+        );
     }
 }

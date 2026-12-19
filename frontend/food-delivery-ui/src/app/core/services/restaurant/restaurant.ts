@@ -12,6 +12,7 @@ import {
 
 import { BaseApiService } from '../http/base-apiservice';
 import { environment } from '../../../../environments/environment';
+import { AdminRestaurantCreateRequest, AdminRestaurantCreateResponse } from '../../../features/admin/models/admin-restaurant.model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +20,7 @@ import { environment } from '../../../../environments/environment';
 export class RestaurantService {
 
   private readonly baseApi = inject(BaseApiService);
+  private readonly http = inject(HttpClient);
 
   private readonly apiUrl = `${environment.apiUrl}/api/restaurants`;
 
@@ -40,14 +42,12 @@ export class RestaurantService {
     );
   }
 
-  /**
-   * Creates a new restaurant.
-   */
   createRestaurant(
-    request: RestaurantRequest
-  ): Observable<Restaurant> {
-    return this.baseApi.post<Restaurant>(
-      this.apiUrl,
+    request: AdminRestaurantCreateRequest
+  ): Observable<AdminRestaurantCreateResponse> {
+
+    return this.http.post<AdminRestaurantCreateResponse>(
+      `${environment.apiUrl}/api/admin/restaurants`,
       request
     );
   }

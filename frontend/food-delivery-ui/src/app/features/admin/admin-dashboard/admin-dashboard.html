@@ -1,8 +1,135 @@
-<h1>Admin Dashboard</h1>
 
-<p>Welcome to the MyFood administration dashboard.</p>
+<div class="admin-layout">
 
-<p>You are logged in as an ADMIN.</p>
-<button type="button" (click)="logout()">
-  Logout
-</button>
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">🍽</div>
+      <div class="brand-info">
+        <h2>MyFood<span>Delivery</span></h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-navigation">
+      <p class="nav-heading">MAIN MENU</p>
+
+      <!-- Dashboard Navigation -->
+      <a
+        class="nav-item"
+        routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- Restaurants Navigation -->
+      <a
+        class="nav-item"
+        routerLink="/admin/restaurants"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon">▤</span>
+        <span>Restaurants</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♙</span>
+        <span>Restaurant Owners</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♧</span>
+        <span>Customers</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♧</span>
+        <span>Delivery Partners</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">▣</span>
+        <span>Orders</span>
+      </a>
+
+      <p class="nav-heading settings-heading">PREFERENCES</p>
+
+      <a class="nav-item">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-icon">🍔</div>
+      <h3>Manage your food delivery platform efficiently.</h3>
+      <p>MyFood Delivery Admin</p>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+
+    <!-- Admin Header -->
+    <header class="admin-header">
+
+      <div class="header-title">
+        <h1>Admin Dashboard</h1>
+        <p>Overview of your food delivery platform</p>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            type="text"
+            placeholder="Search restaurants, owners, orders..."
+            aria-label="Search platform"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="notification-button"
+          aria-label="Notifications"
+        >
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="admin-profile">
+          <div class="profile-avatar">A</div>
+          <div class="profile-info">
+            <h3>Admin</h3>
+            <p>Platform Admin</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="logout()"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- Routed Admin Content -->
+    <section class="dashboard-content">
+
+      <router-outlet></router-outlet>
+
+    </section>
+
+  </main>
+
+</div>
