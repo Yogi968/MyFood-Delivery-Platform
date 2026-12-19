@@ -25,6 +25,12 @@ public class User {
     @Column(nullable = false)
     private String role;
 
+    @Column(nullable = false)
+    private Boolean mustChangePassword = false;
+
+    @OneToOne(mappedBy = "owner", fetch = FetchType.LAZY)
+    private Restaurant restaurant;
+
     public User() {
     }
 
@@ -32,6 +38,22 @@ public class User {
         this.email = email;
         this.password = password;
         this.role = role;
+    }
+
+    public Boolean getMustChangePassword() {
+        return mustChangePassword;
+    }
+
+    public void setMustChangePassword(Boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
+    }
+
+    public Restaurant getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
     }
 
     public Long getId() {

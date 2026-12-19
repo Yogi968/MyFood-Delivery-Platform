@@ -13,6 +13,8 @@ import { Cart } from './features/cart/cart';
 import { Checkout } from './features/checkout/checkout';
 import { Payment } from './features/payment/payment';
 import { OrderConfirmation } from './features/order-confirmation/order-confirmation';
+import { AdminRestaurants } from './features/admin/components/admin-restaurants/admin-restaurants';
+import { AdminOverview } from './features/admin/components/admin-overview/admin-overview';
 
 export const routes: Routes = [
   {
@@ -33,13 +35,21 @@ export const routes: Routes = [
     }
   },
   {
-    path: 'admin',
-    component: AdminDashboard,
-    canActivate: [authGuard, roleGuard],
-    data: {
-      role: 'ADMIN'
-    }
-  },
+  path: 'admin',
+  component: AdminDashboard,
+  canActivate: [authGuard, roleGuard],
+  data: { role: 'ADMIN' },
+  children: [
+    {
+      path: '',
+      component: AdminOverview,
+    },
+    {
+      path: 'restaurants',
+      component: AdminRestaurants,
+    },
+  ],
+},
   {
     path: 'restaurants',
     component: RestaurantList,

@@ -1,5 +1,6 @@
 package com.fooddelivery.api.config;
 import com.fooddelivery.api.security.JwtAuthenticationFilter;
+import com.fooddelivery.api.security.MustChangePasswordFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -18,7 +19,8 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter,
+                          MustChangePasswordFilter mustChangePasswordFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
@@ -60,9 +62,9 @@ public class SecurityConfig {
 
                         // Admin endpoints.
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/restaurants").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/restaurants/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/restaurants/**").hasRole("ADMIN")
+
+                        // Restaurant owner endpoints.
+                        .requestMatchers("/api/owner/**").hasRole("RESTAURANT_OWNER")
 
                         // Menu item endpoints.
                         .requestMatchers(HttpMethod.GET, "/api/menu-items/*").authenticated()
@@ -76,7 +78,6 @@ public class SecurityConfig {
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
                 );
-
         return http.build();
     }
 

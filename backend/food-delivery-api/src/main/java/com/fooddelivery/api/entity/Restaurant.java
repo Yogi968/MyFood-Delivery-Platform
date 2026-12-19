@@ -13,6 +13,14 @@ public class Restaurant {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /**
+     * The primary owner assigned to this restaurant.
+     * A restaurant can have one primary owner.
+     */
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", unique = true)
+    private User owner;
+
     @Column(nullable = false)
     private String name;
 
@@ -71,6 +79,24 @@ public class Restaurant {
     }
 
     public Restaurant() {
+    }
+
+    /**
+     * Returns the primary owner assigned to this restaurant.
+     *
+     * @return restaurant owner
+     */
+    public User getOwner() {
+        return owner;
+    }
+
+    /**
+     * Assigns a primary owner to this restaurant.
+     *
+     * @param owner restaurant owner
+     */
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
 
     public Long getId() {

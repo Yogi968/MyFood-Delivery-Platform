@@ -14,4 +14,12 @@ public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
      * @return list of available menu items
      */
     List<MenuItem> findByRestaurantIdAndAvailableTrue(Long restaurantId);
+    /**
+     * Finds all menu items belonging to the specified restaurant,
+     * including unavailable items.
+     *
+     * @param restaurantId ID of the restaurant
+     * @return list of all menu items belonging to the restaurant
+     */
+    List<MenuItem> findByRestaurantId(Long restaurantId);
 }

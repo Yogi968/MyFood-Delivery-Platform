@@ -8,6 +8,7 @@ import com.fooddelivery.api.service.MenuItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
@@ -102,6 +103,86 @@ public class MenuItemController {
         menuItemService.deactivateMenuItem(
                 restaurantId,
                 menuItemId
+        );
+    }
+
+    /**
+     * Deactivates a menu item belonging to the authenticated owner's restaurant.
+     *
+     * @param authentication authenticated user's security information
+     * @param menuItemId ID of the menu item to deactivate
+     */
+    @DeleteMapping("/owner/menu-items/{menuItemId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deactivateOwnerMenuItem(
+            Authentication authentication,
+            @PathVariable Long menuItemId) {
+
+        String ownerEmail = authentication.getName();
+
+        menuItemService.deactivateMenuItemForOwner(
+                ownerEmail,
+                menuItemId
+        );
+    }
+
+    /**
+     * Retrieves all menu items, including unavailable items,
+     * belonging to the authenticated restaurant owner's restaurant.
+     *
+     * @param authentication authenticated user's security information
+     * @return list of the owner's menu items
+     */
+    @GetMapping("/owner/menu-items")
+    public List<MenuItemResponse> getOwnerMenuItems(
+            Authentication authentication) {
+
+        String ownerEmail = authentication.getName();
+
+        return menuItemService.getOwnerMenuItems(ownerEmail);
+    }
+
+    /**
+     * Creates a menu item for the authenticated owner's assigned restaurant.
+     *
+     * @param authentication authenticated user's security information
+     * @param request menu item creation details
+     * @return newly created menu item
+     */
+    @PostMapping("/owner/menu-items")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MenuItemResponse createOwnerMenuItem(
+            Authentication authentication,
+            @Valid @RequestBody MenuItemRequest request) {
+
+        String ownerEmail = authentication.getName();
+
+        return menuItemService.createMenuItemForOwner(
+                ownerEmail,
+                request
+        );
+    }
+
+    /**
+     * Updates a menu item belonging to the authenticated owner's restaurant.
+     *
+     * @param authentication authenticated user's security information
+     * @param menuItemId ID of the menu item to update
+     * @param request updated menu item details
+     * @return updated menu item response
+     */
+    @PutMapping("/owner/menu-items/{menuItemId}")
+    public MenuItemResponse updateOwnerMenuItem(
+            Authentication authentication,
+            @PathVariable Long menuItemId,
+            @Valid @RequestBody MenuItemUpdateRequest request) {
+
+        String ownerEmail = authentication.getName();
+
+        return menuItemService.updateMenuItemForOwner(
+                ownerEmail,
+                menuItemId,
+                request
         );
     }
 }

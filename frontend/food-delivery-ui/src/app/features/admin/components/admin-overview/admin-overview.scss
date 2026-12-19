@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.overview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+// Welcome section
+.welcome-section {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 34px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #641b32, #982d45);
+  color: #ffffff;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+
+  .welcome-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #f6c8a9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #f3dce2;
+    font-size: 14px;
+  }
+}
+
+// KPI grid
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #eee9e9;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(36, 20, 25, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(36, 20, 25, 0.08);
+  }
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 21px;
+
+  &.orange {
+    background: #fff0e5;
+  }
+
+  &.purple {
+    background: #f1eaff;
+  }
+
+  &.blue {
+    background: #e8f1ff;
+  }
+
+  &.green {
+    background: #e7f7ee;
+  }
+}
+
+.stat-indicator {
+  color: #99909a;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.stat-card-content {
+  .stat-title {
+    margin: 0 0 8px;
+    color: #77717a;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    margin: 0 0 8px;
+    color: #302832;
+    font-size: 29px;
+    font-weight: 700;
+  }
+
+  .stat-description {
+    margin: 0;
+    color: #a29ba3;
+    font-size: 12px;
+  }
+}
+
+// Responsive layout
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section {
+    padding: 24px;
+  }
+
+  .welcome-content h2 {
+    font-size: 21px;
+  }
+}

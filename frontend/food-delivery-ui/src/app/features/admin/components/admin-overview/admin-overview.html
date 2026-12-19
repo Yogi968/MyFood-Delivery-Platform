@@ -1,0 +1,47 @@
+<section class="overview-container">
+
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <div class="welcome-content">
+      <span class="welcome-label">ADMIN OVERVIEW</span>
+
+      <h2>Welcome back, Admin! 👋</h2>
+
+      <p>
+        Here's what's happening with your food delivery platform today.
+      </p>
+    </div>
+  </div>
+
+  <!-- KPI Statistics -->
+  <div class="stats-grid">
+
+    @for (stat of dashboardStats; track stat.title) {
+      <article class="stat-card">
+
+        <div class="stat-card-header">
+          <div class="stat-icon" [ngClass]="stat.color">
+            {{ stat.icon }}
+          </div>
+
+          <span class="stat-indicator">
+            Platform metric
+          </span>
+        </div>
+
+        <div class="stat-card-content">
+          <p class="stat-title">{{ stat.title }}</p>
+
+          <h3 class="stat-value">{{ stat.value }}</h3>
+
+          <p class="stat-description">
+            {{ stat.description }}
+          </p>
+        </div>
+
+      </article>
+    }
+
+  </div>
+
+</section>

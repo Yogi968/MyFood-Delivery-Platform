@@ -1,0 +1,319 @@
+
+<section class="restaurants-container">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <h2>Restaurants</h2>
+      <p>Manage and monitor all registered restaurants on your platform.</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-restaurant-button"
+      (click)="openCreateForm()"
+    >
+      <span>+</span>
+      Add Restaurant
+    </button>
+  </div>
+
+  <!-- Create Restaurant Form -->
+  <ng-template #createRestaurantDialog>
+    <div class="create-restaurant-section">
+
+      <div class="form-heading">
+        <div>
+          <h3>Create New Restaurant</h3>
+          <p>Enter restaurant and owner information.</p>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeCreateForm()"
+          [disabled]="isSubmitting"
+        >
+          ✕
+        </button>
+      </div>
+
+      @if (errorMessage) {
+        <div class="error-message" role="alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <form [formGroup]="restaurantForm" (ngSubmit)="createRestaurant()">
+
+        <div class="form-section">
+          <h4>Restaurant Information</h4>
+
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label for="name">Restaurant Name *</label>
+              <input id="name" type="text" formControlName="name"
+                placeholder="Enter restaurant name" />
+              @if (showError('name')) {
+                <small>Restaurant name is required.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="cuisine">Cuisine *</label>
+              <input id="cuisine" type="text" formControlName="cuisine"
+                placeholder="e.g. Indian, Chinese" />
+              @if (showError('cuisine')) {
+                <small>Cuisine is required.</small>
+              }
+            </div>
+
+            <div class="form-field full-width">
+              <label for="description">Description *</label>
+              <textarea id="description" rows="3"
+                formControlName="description"
+                placeholder="Describe the restaurant"></textarea>
+              @if (showError('description')) {
+                <small>Description is required.</small>
+              }
+            </div>
+
+            <div class="form-field full-width">
+              <label for="address">Address *</label>
+              <input id="address" type="text" formControlName="address"
+                placeholder="Enter complete restaurant address" />
+              @if (showError('address')) {
+                <small>Address is required.</small>
+              }
+            </div>
+
+            <div class="form-field full-width">
+              <label for="imageUrl">Restaurant Image URL *</label>
+              <input id="imageUrl" type="url" formControlName="imageUrl"
+                placeholder="https://example.com/restaurant.jpg" />
+              @if (showError('imageUrl')) {
+                <small>Restaurant image URL is required.</small>
+              }
+            </div>
+
+            <div class="form-field full-width">
+              <label for="imageAlt">Image Description *</label>
+              <input id="imageAlt" type="text" formControlName="imageAlt"
+                placeholder="Describe the restaurant image" />
+              @if (showError('imageAlt')) {
+                <small>Image description is required.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="rating">Rating</label>
+              <input id="rating" type="number" formControlName="rating"
+                min="0" max="5" step="0.1" placeholder="e.g. 4.5" />
+              @if (showError('rating')) {
+                <small>Rating must be between 0 and 5.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="priceForOne">Price For One (₹)</label>
+              <input id="priceForOne" type="number"
+                formControlName="priceForOne" min="0"
+                placeholder="e.g. 250" />
+              @if (showError('priceForOne')) {
+                <small>Price cannot be negative.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="deliveryTime">Delivery Time *</label>
+              <input id="deliveryTime" type="text"
+                formControlName="deliveryTime"
+                placeholder="e.g. 30-40 mins" />
+              @if (showError('deliveryTime')) {
+                <small>Delivery time is required.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="distance">Distance *</label>
+              <input id="distance" type="text" formControlName="distance"
+                placeholder="e.g. 2.5 km" />
+              @if (showError('distance')) {
+                <small>Distance is required.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="badge">Badge</label>
+              <input id="badge" type="text" formControlName="badge"
+                placeholder="e.g. Bestseller" />
+            </div>
+
+            <div class="form-field">
+              <label for="discount">Discount</label>
+              <input id="discount" type="text" formControlName="discount"
+                placeholder="e.g. 20% OFF" />
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>Restaurant Owner Information</h4>
+
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label for="ownerFirstName">First Name *</label>
+              <input id="ownerFirstName" type="text"
+                formControlName="ownerFirstName"
+                placeholder="Owner first name" />
+              @if (showError('ownerFirstName')) {
+                <small>First name is required.</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="ownerLastName">Last Name *</label>
+              <input id="ownerLastName" type="text"
+                formControlName="ownerLastName"
+                placeholder="Owner last name" />
+              @if (showError('ownerLastName')) {
+                <small>Last name is required.</small>
+              }
+            </div>
+
+            <div class="form-field full-width">
+              <label for="ownerEmail">Owner Email *</label>
+              <input id="ownerEmail" type="email"
+                formControlName="ownerEmail"
+                placeholder="owner@example.com" />
+              @if (showError('ownerEmail')) {
+                <small>Enter a valid owner email address.</small>
+              }
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button"
+            (click)="closeCreateForm()" [disabled]="isSubmitting">
+            Cancel
+          </button>
+
+          <button type="submit" class="submit-button"
+            [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Creating...' : 'Create Restaurant' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </ng-template>
+
+  <!-- Successful Restaurant Creation -->
+  @if (createdRestaurant) {
+    <div class="success-panel">
+      <h3>Restaurant created successfully!</h3>
+      <p>{{ createdRestaurant.message }}</p>
+
+      <div class="credential-details">
+        <div>
+          <span>Restaurant</span>
+          <strong>{{ createdRestaurant.restaurant.name }}</strong>
+        </div>
+
+        <div>
+          <span>Owner Email</span>
+          <strong>{{ createdRestaurant.ownerEmail }}</strong>
+        </div>
+
+        <div>
+          <span>Temporary Password</span>
+          <strong>{{ createdRestaurant.temporaryPassword }}</strong>
+        </div>
+      </div>
+
+      <button type="button" class="copy-button"
+        (click)="copyTemporaryPassword()">
+        Copy Temporary Password
+      </button>
+    </div>
+  }
+
+  <!-- Restaurant Statistics -->
+  <div class="restaurant-summary">
+    <div class="summary-card">
+      <span>Total Restaurants</span>
+      <h3>128</h3>
+    </div>
+
+    <div class="summary-card">
+      <span>Active Restaurants</span>
+      <h3>112</h3>
+    </div>
+
+    <div class="summary-card">
+      <span>Inactive Restaurants</span>
+      <h3>16</h3>
+    </div>
+  </div>
+
+  <!-- Restaurant Listing -->
+  <div class="restaurant-list-section">
+
+    <div class="list-header">
+      <div>
+        <h3>All Restaurants</h3>
+        <p>View and manage registered restaurants.</p>
+      </div>
+
+      <div class="restaurant-filters">
+        <div class="restaurant-search">
+          <span>⌕</span>
+          <input
+            type="search"
+            placeholder="Search restaurants..."
+            aria-label="Search restaurants"
+          />
+        </div>
+
+        <select aria-label="Filter restaurants by status">
+          <option value="all">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Restaurant Table -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Restaurant</th>
+            <th>Owner</th>
+            <th>Location</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="6" class="empty-state">
+              <div class="empty-icon">🍽️</div>
+              <h4>No restaurant data available</h4>
+              <p>Registered restaurants will appear here.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</section>
